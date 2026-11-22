@@ -4,6 +4,9 @@ import ch.acanda.gradle.fabrikt.CustomTypeMappingConfiguration
 import ch.acanda.gradle.fabrikt.JsonSchemaConfiguration
 import ch.acanda.gradle.fabrikt.OperationIdTransformConfiguration
 
+internal fun Map.Entry<CharSequence, CharSequence>.convertAuth(): String =
+    "$key:$value"
+
 internal fun OperationIdTransformConfiguration.convertOperationIdTransform(): String? =
     if (regex.isPresent && replacement.isPresent) {
         "${regex.get()}:${replacement.get()}"
