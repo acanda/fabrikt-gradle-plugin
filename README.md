@@ -19,7 +19,7 @@ To use it with the Kotlin DSL (build.gradle.kts):
 
 ```kotlin
 plugins {
-    id("ch.acanda.gradle.fabrikt") version "2.3.0"
+    id("ch.acanda.gradle.fabrikt") version "2.4.0"
 }
 
 fabrikt {
@@ -34,7 +34,7 @@ To use it with the Groovy DSL (build.gradle):
 
 ```groovy
 plugins {
-    id 'ch.acanda.gradle.fabrikt' version '2.3.0'
+    id 'ch.acanda.gradle.fabrikt' version '2.4.0'
 }
 
 fabrikt {
@@ -77,7 +77,9 @@ The plugin provides the following tasks:
 > [!NOTE]
 > Version 2.0.0 of the plugin breaks compatibility with previous versions.
 > - Fabrikt has stopped supporting Resilience4J for OkHttp clients. The property
+
     `client.resilience4j` is therefore not available any more.
+
 > - Sealed interfaces for `oneOf` are now always enabled and Fabrikt removed the
 >   option to disable them. The property `model.sealedInterfacesForOneOf` is
 >   therefore no longer available.
@@ -95,7 +97,7 @@ The plugin provides the following tasks:
 import java.net.URI
 
 plugins {
-    id("ch.acanda.gradle.fabrikt") version "2.3.0"
+    id("ch.acanda.gradle.fabrikt") version "2.4.0"
     // If you are using IntelliJ IDEA, the plugin will automatically add the
     // output directory as a generated sources directory.
     idea
