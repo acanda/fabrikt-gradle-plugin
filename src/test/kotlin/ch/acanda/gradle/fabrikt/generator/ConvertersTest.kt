@@ -77,13 +77,13 @@ class ConvertersTest : WordSpec({
             result shouldBe null
         }
 
-        "return null when mandatory property format is not present" {
+        "convert custom type mapping when mandatory property format is not present" {
             val config = objects.newInstance(CustomTypeMappingConfiguration::class.java).apply {
                 openApiType.set("string")
                 kotlinType.set("java.time.Duration")
             }
             val result = config.convertCustomTypeMapping()
-            result shouldBe null
+            result shouldBe "string:=java.time.Duration"
         }
 
         "return null when mandatory kotlinType is not present" {
