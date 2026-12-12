@@ -228,7 +228,7 @@ configurations:
         default: None
       instantLibrary:
         type: InstantLibraryOption
-        default: Kotlinx
+        default: Kotlin
       allOfInheritance:
         type: AllOfInheritanceOption
         default: sealed

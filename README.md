@@ -76,10 +76,9 @@ The plugin provides the following tasks:
 
 > [!NOTE]
 > Version 2.0.0 of the plugin breaks compatibility with previous versions.
+>
 > - Fabrikt has stopped supporting Resilience4J for OkHttp clients. The property
-
-    `client.resilience4j` is therefore not available any more.
-
+>   `client.resilience4j` is therefore not available any more.
 > - Sealed interfaces for `oneOf` are now always enabled and Fabrikt removed the
 >   option to disable them. The property `model.sealedInterfacesForOneOf` is
 >   therefore no longer available.
@@ -87,11 +86,16 @@ The plugin provides the following tasks:
 >   `Jackson3`. The deprecated options `Jackson` and `Kotlin` have been
 >   removed.
 >   Use `Jackson2` or `Jackson3`, and `Kotlinx` instead.
-
 >
 > Please refer to Fabrikt's
 > [migration guide](https://github.com/fabrikt-io/fabrikt/blob/28.0.0/MIGRATION.md)
 > for more information.
+
+> [!NOTE]
+> Version 2.5.0 of the plugin changes the default for `model.instantLibrary`.
+>
+> - The default for `model.instantLibrary` has changed from `Kotlinx` to
+>   `Kotlin`.
 
 ```kotlin
 import java.net.URI
@@ -190,7 +194,7 @@ fabrikt {
             ignoreUnknownProperties = disabled
             serializationLibrary = Jackson2
             jacksonNullabilityMode = None
-            instantLibrary = Kotlinx
+            instantLibrary = Kotlin
             allOfInheritance = sealed
         }
         skip = false
@@ -267,7 +271,7 @@ fabrikt {
 | model.suffix                                 | Specifies a custom suffix for all generated model classes.                                                                                                                                                                                                                                                                         | `null` (no suffix)                |
 | model.serializationLibrary                   | Specifies the serialization library to use for annotations in generated model classes.<br/>Values: `Jackson2`, `Jackson3`, `Kotlinx`.                                                                                                                                                                                              | `Jackson3`                        |
 | model.jacksonNullabilityMode                 | Specifies the handling of null values when serializing with Jackson.<br/>Values: `None`, `EnforceOptionalNonNull`, `EnforceRequiredNullable`, `Strict`.                                                                                                                                                                            | `None`                            |
-| model.instantLibrary                         | Specifies the Instant library to use in generated model classes when using the `Kotlinx` serialization library.<br/>Values: `Kotlinx`, `Kotlin`.                                                                                                                                                                                   | `Kotlinx`                         |
+| model.instantLibrary                         | Specifies the Instant library to use in generated model classes when using the `Kotlinx` serialization library.<br/>Values: `Kotlinx`, `Kotlin`.                                                                                                                                                                                   | `Kotlin`                          |
 | model.allOfInheritance                       | Specifies whether to generate open or sealed classes for discriminated allOf parents.<br/>Values: `open` (only for Jackson 2 or 3, ignored for kotlinx.serialization), `sealed`.                                                                                                                                                   | `sealed`                          |
 | skip                                         | Skips generating code if set to `true` when running the task `fabriktGenerate`. Tasks generating code for a single configuration, i.e. `fabriktGenerate[Name]`, ignore this setting.<br/>Values: `true`, `false`.                                                                                                                  | `false`                           |
 

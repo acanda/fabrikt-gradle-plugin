@@ -267,7 +267,7 @@ class FabriktPluginTest : WordSpec({
                         suffix shouldContain null
                         serializationLibrary.option shouldBe SerializationLibraryOption.Jackson3
                         jacksonNullabilityMode.option shouldBe JacksonNullabilityModeOption.None
-                        instantLibrary.option shouldBe InstantLibraryOption.Kotlinx
+                        instantLibrary.option shouldBe InstantLibraryOption.Kotlin
                         allOfInheritance.option shouldBe AllOfInheritanceOption.sealed
                     }
                 }
