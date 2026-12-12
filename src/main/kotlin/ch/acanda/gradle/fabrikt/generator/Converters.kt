@@ -15,9 +15,9 @@ internal fun OperationIdTransformConfiguration.convertOperationIdTransform(): St
     }
 
 internal fun CustomTypeMappingConfiguration.convertCustomTypeMapping(): String? =
-    if (openApiType.isPresent && format.isPresent && kotlinType.isPresent) {
-        val kotlinx = kotlinxSerializer.orNull?.let { ";kotlinx=$it" } ?: ""
-        "${openApiType.get()}:${format.get()}=${kotlinType.get()}$kotlinx"
+    if (openApiType.isPresent && kotlinType.isPresent) {
+        val kotlinx = kotlinxSerializer.map { ";kotlinx=$it" }.getOrElse("")
+        "${openApiType.get()}:${format.getOrElse("")}=${kotlinType.get()}$kotlinx"
     } else {
         null
     }

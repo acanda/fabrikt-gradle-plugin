@@ -237,7 +237,6 @@ configurations:
         mandatory: true
       format:
         type: CharSequence
-        mandatory: true
       kotlinType:
         type: CharSequence
         mandatory: true
