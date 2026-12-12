@@ -80,6 +80,7 @@ class GradleTest : StringSpec({
             |      suspendModifier = enabled
             |      springResponseEntityWrapper = enabled
             |      springCloudOpenFeignStarterAnnotation = enabled
+            |      springUriBuilderFactory = enabled
             |      groupByTag = enabled
             |      okHttpNonNullResponsePayloads = enabled
             |      responseMediaTypeFunctions = enabled
@@ -189,6 +190,7 @@ class GradleTest : StringSpec({
             |      suspendModifier = enabled
             |      springResponseEntityWrapper = enabled
             |      springCloudOpenFeignStarterAnnotation = enabled
+            |      springUriBuilderFactory = enabled
             |      groupByTag = enabled
             |      okHttpNonNullResponsePayloads = enabled
             |      responseMediaTypeFunctions = enabled
@@ -485,6 +487,7 @@ class GradleTest : StringSpec({
             |      suspendModifier = enabled
             |      springResponseEntityWrapper = enabled
             |      springCloudOpenFeignStarterAnnotation = enabled
+            |      springUriBuilderFactory = enabled
             |      groupByTag = enabled
             |      okHttpNonNullResponsePayloads = enabled
             |      responseMediaTypeFunctions = enabled
@@ -807,8 +810,6 @@ class GradleTest : StringSpec({
         private fun withServer(spec: String, block: (spec: URI) -> Unit) {
             val server = HttpServer.create(InetSocketAddress("127.0.0.1", 0), 0)
             server.createContext("/") { exchange ->
-                println("==> Serving spec for path ${exchange.requestURI}")
-                println("$spec")
                 val body = spec.toByteArray()
                 exchange.responseHeaders["Content-Type"] = "application/yaml"
                 exchange.sendResponseHeaders(200, body.size.toLong())

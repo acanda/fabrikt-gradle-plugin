@@ -133,6 +133,9 @@ configurations:
       springCloudOpenFeignStarterAnnotation:
         type: Boolean
         default: false
+      springUriBuilderFactory:
+        type: Boolean
+        default: false
       groupByTag:
         type: Boolean
         default: false

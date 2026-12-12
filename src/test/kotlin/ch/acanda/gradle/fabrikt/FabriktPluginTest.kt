@@ -74,6 +74,7 @@ class FabriktPluginTest : WordSpec({
                         suspendModifier.set(it.enabled)
                         springResponseEntityWrapper.set(it.enabled)
                         springCloudOpenFeignStarterAnnotation.set(it.enabled)
+                        springUriBuilderFactory.set(it.enabled)
                         groupByTag.set(it.enabled)
                         okHttpNonNullResponsePayloads.set(it.enabled)
                         responseMediaTypeFunctions.set(it.enabled)
@@ -147,6 +148,7 @@ class FabriktPluginTest : WordSpec({
                         suspendModifier shouldContain true
                         springResponseEntityWrapper shouldContain true
                         springCloudOpenFeignStarterAnnotation shouldContain true
+                        springUriBuilderFactory shouldContain true
                         groupByTag shouldContain true
                         okHttpNonNullResponsePayloads shouldContain true
                         responseMediaTypeFunctions shouldContain true
@@ -234,6 +236,7 @@ class FabriktPluginTest : WordSpec({
                         suspendModifier shouldContain false
                         springResponseEntityWrapper shouldContain false
                         springCloudOpenFeignStarterAnnotation shouldContain false
+                        springUriBuilderFactory shouldContain false
                         groupByTag shouldContain false
                         okHttpNonNullResponsePayloads shouldContain false
                         responseMediaTypeFunctions shouldContain false
