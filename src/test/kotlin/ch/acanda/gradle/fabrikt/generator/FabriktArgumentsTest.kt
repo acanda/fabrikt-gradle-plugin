@@ -111,6 +111,11 @@ class FabriktArgumentsTest : StringSpec({
                         ClientCodeGenOptionType.SPRING_CLOUD_OPENFEIGN_STARTER_ANNOTATION
                     )
                     cliArgs.shouldContainOptionally(
+                        springUriBuilderFactory,
+                        ARG_CLIENT_OPTS,
+                        ClientCodeGenOptionType.SPRING_URI_BUILDER_FACTORY
+                    )
+                    cliArgs.shouldContainOptionally(
                         groupByTag,
                         ARG_CLIENT_OPTS,
                         ClientCodeGenOptionType.GROUP_BY_TAG

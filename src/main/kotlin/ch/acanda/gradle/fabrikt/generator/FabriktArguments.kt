@@ -178,6 +178,11 @@ internal data class FabriktArguments(private val config: GenerateTaskConfigurati
                 ARG_CLIENT_OPTS,
                 ClientCodeGenOptionType.SPRING_CLOUD_OPENFEIGN_STARTER_ANNOTATION
             )
+            args.addIfEnabled(
+                springUriBuilderFactory,
+                ARG_CLIENT_OPTS,
+                ClientCodeGenOptionType.SPRING_URI_BUILDER_FACTORY
+            )
             args.addIfEnabled(groupByTag, ARG_CLIENT_OPTS, ClientCodeGenOptionType.GROUP_BY_TAG)
             args.addIfEnabled(
                 okHttpNonNullResponsePayloads,

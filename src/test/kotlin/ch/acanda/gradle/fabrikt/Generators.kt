@@ -55,6 +55,7 @@ internal val generateTaskExtGen: Arb<GenerateTaskExtension> = arbitrary {
         client.suspendModifier.set(Arb.boolean().orNull(0.2).bind())
         client.springResponseEntityWrapper.set(Arb.boolean().orNull(0.2).bind())
         client.springCloudOpenFeignStarterAnnotation.set(Arb.boolean().orNull(0.2).bind())
+        client.springUriBuilderFactory.set(Arb.boolean().orNull(0.2).bind())
         client.groupByTag.set(Arb.boolean().orNull(0.2).bind())
         client.okHttpNonNullResponsePayloads.set(Arb.boolean().orNull(0.2).bind())
         client.responseMediaTypeFunctions.set(Arb.boolean().orNull(0.2).bind())
