@@ -142,7 +142,7 @@ tasks {
         schema = configurationSchema
     }
 
-    build {
+    check {
         dependsOn(checkReadme)
     }
 
