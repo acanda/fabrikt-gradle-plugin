@@ -243,6 +243,11 @@ class FabriktArgumentsTest : StringSpec({
                         ModelCodeGenOptionType.EXCLUDE_READ_ONLY
                     )
                     cliArgs.shouldContainOptionally(
+                        excludeWriteOnly,
+                        ARG_MODEL_OPTS,
+                        ModelCodeGenOptionType.EXCLUDE_WRITE_ONLY
+                    )
+                    cliArgs.shouldContainOptionally(
                         suffix,
                         ARG_MODEL_SUFFIX
                     )
