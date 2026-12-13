@@ -111,6 +111,7 @@ class GradleTest : StringSpec({
             |      faultTolerantOpenEnums = enabled
             |      excludeReadOnly = enabled
             |      excludeWriteOnly = enabled
+            |      requestResponseModels = enabled
             |      ignoreUnknownProperties = enabled
             |      suffix = "Dto"
             |      serializationLibrary = Kotlinx
@@ -133,7 +134,8 @@ class GradleTest : StringSpec({
         val outputs = projectDir.resolve(outputPath).listFilesRelative()
 
         val basePath = "$sourcePath/${basePackage.packageToPath()}"
-        outputs shouldContain "$basePath/models/DogDto.kt"
+        outputs shouldContain "$basePath/models/DogDtoRequest.kt"
+        outputs shouldContain "$basePath/models/DogDtoResponse.kt"
         outputs shouldContain "$basePath/client/DogClient.kt"
         outputs shouldContain "$basePath/controllers/DogController.kt"
         outputs shouldContain "$resourcePath/reflection-config.json"
@@ -223,6 +225,7 @@ class GradleTest : StringSpec({
             |      faultTolerantOpenEnums = enabled
             |      excludeReadOnly = enabled
             |      excludeWriteOnly = enabled
+            |      requestResponseModels = enabled
             |      ignoreUnknownProperties = enabled
             |      suffix = "Dto"
             |      serializationLibrary = Kotlinx
@@ -251,7 +254,8 @@ class GradleTest : StringSpec({
         val outputs = projectDir.resolve(outputPath).listFilesRelative()
 
         val basePath = "$sourcePath/${basePackage.packageToPath()}"
-        outputs shouldContain "$basePath/models/DogDto.kt"
+        outputs shouldContain "$basePath/models/DogDtoRequest.kt"
+        outputs shouldContain "$basePath/models/DogDtoResponse.kt"
         outputs shouldContain "$basePath/client/DogClient.kt"
         outputs shouldContain "$basePath/controllers/DogController.kt"
         outputs shouldContain "$resourcePath/reflection-config.json"
@@ -522,6 +526,7 @@ class GradleTest : StringSpec({
             |      faultTolerantOpenEnums = enabled
             |      excludeReadOnly = enabled
             |      excludeWriteOnly = enabled
+            |      requestResponseModels = enabled
             |      ignoreUnknownProperties = enabled
             |      suffix = "Dto"
             |      serializationLibrary = Kotlinx
@@ -543,7 +548,8 @@ class GradleTest : StringSpec({
         val outputs = projectDir.resolve(outputPath).listFilesRelative()
 
         val basePath = "$sourcePath/${basePackage.packageToPath()}"
-        outputs shouldContain "$basePath/models/DogDto.kt"
+        outputs shouldContain "$basePath/models/DogDtoRequest.kt"
+        outputs shouldContain "$basePath/models/DogDtoResponse.kt"
         outputs shouldContain "$basePath/client/DogClient.kt"
         outputs shouldContain "$basePath/controllers/DogController.kt"
         outputs shouldContain "$resourcePath/reflection-config.json"

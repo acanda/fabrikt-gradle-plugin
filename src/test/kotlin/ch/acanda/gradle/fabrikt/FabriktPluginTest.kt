@@ -104,6 +104,7 @@ class FabriktPluginTest : WordSpec({
                         faultTolerantEnums.set(it.enabled)
                         excludeReadOnly.set(it.enabled)
                         excludeWriteOnly.set(it.enabled)
+                        requestResponseModels.set(it.enabled)
                         ignoreUnknownProperties.set(it.enabled)
                         suffix.set("Dto")
                         serializationLibrary.set(Kotlinx)
@@ -180,6 +181,7 @@ class FabriktPluginTest : WordSpec({
                         faultTolerantEnums shouldContain true
                         excludeReadOnly shouldContain true
                         excludeWriteOnly shouldContain true
+                        requestResponseModels shouldContain true
                         ignoreUnknownProperties shouldContain true
                         suffix shouldContainString "Dto"
                         serializationLibrary.option shouldBe SerializationLibraryOption.Kotlinx
@@ -270,6 +272,7 @@ class FabriktPluginTest : WordSpec({
                         faultTolerantEnums shouldContain false
                         excludeReadOnly shouldContain false
                         excludeWriteOnly shouldContain false
+                        requestResponseModels shouldContain false
                         suffix shouldContain null
                         serializationLibrary.option shouldBe SerializationLibraryOption.Jackson3
                         jacksonNullabilityMode.option shouldBe JacksonNullabilityModeOption.None

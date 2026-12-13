@@ -248,6 +248,11 @@ class FabriktArgumentsTest : StringSpec({
                         ModelCodeGenOptionType.EXCLUDE_WRITE_ONLY
                     )
                     cliArgs.shouldContainOptionally(
+                        requestResponseModels,
+                        ARG_MODEL_OPTS,
+                        ModelCodeGenOptionType.REQUEST_RESPONSE_MODELS
+                    )
+                    cliArgs.shouldContainOptionally(
                         suffix,
                         ARG_MODEL_SUFFIX
                     )
