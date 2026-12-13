@@ -81,6 +81,7 @@ internal val generateTaskExtGen: Arb<GenerateTaskExtension> = arbitrary {
         model.faultTolerantOpenEnums.set(Arb.boolean().orNull(0.2).bind())
         model.excludeReadOnly.set(Arb.boolean().orNull(0.2).bind())
         model.excludeWriteOnly.set(Arb.boolean().orNull(0.2).bind())
+        model.requestResponseModels.set(Arb.boolean().orNull(0.2).bind())
         model.suffix.set(Arb.string(0..3).orNull(0.2).bind())
         model.serializationLibrary.set(Arb.of(ISerializationLibraryOption.options).orNull(0.2).bind())
         model.jacksonNullabilityMode.set(Arb.of(IJacksonNullabilityModeOption.options).orNull(0.2).bind())
