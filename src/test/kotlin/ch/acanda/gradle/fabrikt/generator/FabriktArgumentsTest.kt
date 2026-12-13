@@ -238,6 +238,11 @@ class FabriktArgumentsTest : StringSpec({
                         ModelCodeGenOptionType.FAULT_TOLERANT_OPEN_ENUMS
                     )
                     cliArgs.shouldContainOptionally(
+                        excludeReadOnly,
+                        ARG_MODEL_OPTS,
+                        ModelCodeGenOptionType.EXCLUDE_READ_ONLY
+                    )
+                    cliArgs.shouldContainOptionally(
                         suffix,
                         ARG_MODEL_SUFFIX
                     )

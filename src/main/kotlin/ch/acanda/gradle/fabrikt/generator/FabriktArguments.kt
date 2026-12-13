@@ -241,6 +241,7 @@ internal data class FabriktArguments(private val config: GenerateTaskConfigurati
             args.addIfEnabled(nonNullMapValues, ARG_MODEL_OPTS, ModelCodeGenOptionType.NON_NULL_MAP_VALUES)
             args.addIfEnabled(faultTolerantEnums, ARG_MODEL_OPTS, ModelCodeGenOptionType.FAULT_TOLERANT_ENUMS)
             args.addIfEnabled(faultTolerantOpenEnums, ARG_MODEL_OPTS, ModelCodeGenOptionType.FAULT_TOLERANT_OPEN_ENUMS)
+            args.addIfEnabled(excludeReadOnly, ARG_MODEL_OPTS, ModelCodeGenOptionType.EXCLUDE_READ_ONLY)
             suffix.orNull?.let {
                 args.add(ARG_MODEL_SUFFIX)
                 args.add(it.toString())

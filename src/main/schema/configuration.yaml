@@ -214,6 +214,9 @@ configurations:
       faultTolerantOpenEnums:
         type: Boolean
         default: false
+      excludeReadOnly:
+        type: Boolean
+        default: false
       ignoreUnknownProperties:
         type: Boolean
         default: false
