@@ -78,7 +78,7 @@ The plugin provides the following tasks:
 > Version 2.0.0 of the plugin breaks compatibility with previous versions.
 >
 > - Fabrikt has stopped supporting Resilience4J for OkHttp clients. The property
->   `client.resilience4j` is therefore not available any more.
+    > `client.resilience4j` is therefore not available any more.
 > - Sealed interfaces for `oneOf` are now always enabled and Fabrikt removed the
 >   option to disable them. The property `model.sealedInterfacesForOneOf` is
 >   therefore no longer available.
@@ -95,7 +95,7 @@ The plugin provides the following tasks:
 > Version 2.5.0 of the plugin changes the default for `model.instantLibrary`.
 >
 > - The default for `model.instantLibrary` has changed from `Kotlinx` to
->   `Kotlin`.
+    > `Kotlin`.
 
 ```kotlin
 import java.net.URI
@@ -267,6 +267,7 @@ fabrikt {
 | model.nonNullMapValues                       | This option makes map values non-null when enabled. The default is to make map values nullable.<br/>Values: `enabled`, `disabled`, `true`, `false`.                                                                                                                                                                                | `disabled`                        |
 | model.faultTolerantEnums                     | Enables adding an `UNRECOGNIZED` enum entry as a fallback for unmapped values, preventing deserialization exceptions.<br/>Values: `enabled`, `disabled`, `true`, `false`.                                                                                                                                                          | `disabled`                        |
 | model.faultTolerantOpenEnums                 | Enables converting the "open enum" pattern (an `anyOf` combining a string enum with an open `type: string`) into a fault-tolerant enum, i.e. an enum carrying the declared values plus an `UNRECOGNIZED` fallback, instead of collapsing the type to a plain `String`.<br/>Values: `enabled`, `disabled`, `true`, `false`.         | `disabled`                        |
+| model.excludeReadOnly                        | Excludes `readOnly` properties and honour requiredness of retained writeOnly properties.<br/>Values: `enabled`, `disabled`, `true`, `false`.                                                                                                                                                                                       | `disabled`                        |
 | model.ignoreUnknownProperties                | Enables adding `@JacksonIgnoreProperties(ignoreUnknown = true)` to the generated models.<br/>Values: `enabled`, `disabled`, `true`, `false`.                                                                                                                                                                                       | `disabled`                        |
 | model.suffix                                 | Specifies a custom suffix for all generated model classes.                                                                                                                                                                                                                                                                         | `null` (no suffix)                |
 | model.serializationLibrary                   | Specifies the serialization library to use for annotations in generated model classes.<br/>Values: `Jackson2`, `Jackson3`, `Kotlinx`.                                                                                                                                                                                              | `Jackson3`                        |

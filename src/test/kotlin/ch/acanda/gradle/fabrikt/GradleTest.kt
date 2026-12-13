@@ -109,6 +109,7 @@ class GradleTest : StringSpec({
             |      nonNullMapValues = enabled
             |      faultTolerantEnums = enabled
             |      faultTolerantOpenEnums = enabled
+            |      excludeReadOnly = enabled
             |      ignoreUnknownProperties = enabled
             |      suffix = "Dto"
             |      serializationLibrary = Kotlinx
@@ -219,6 +220,7 @@ class GradleTest : StringSpec({
             |      nonNullMapValues = enabled
             |      faultTolerantEnums = enabled
             |      faultTolerantOpenEnums = enabled
+            |      excludeReadOnly = enabled
             |      ignoreUnknownProperties = enabled
             |      suffix = "Dto"
             |      serializationLibrary = Kotlinx
@@ -516,6 +518,7 @@ class GradleTest : StringSpec({
             |      nonNullMapValues = enabled
             |      faultTolerantEnums = enabled
             |      faultTolerantOpenEnums = enabled
+            |      excludeReadOnly = enabled
             |      ignoreUnknownProperties = enabled
             |      suffix = "Dto"
             |      serializationLibrary = Kotlinx
