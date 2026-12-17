@@ -5,7 +5,7 @@ gradle = "9.9.4"
 # See https://docs.gradle.org/current/userguide/compatibility.html#kotlin.
 kotlin = "2.4.0"
 detekt = "1.23.8"
-jackson = "2.23.0"
+jackson = "2.23.1"
 kotest = "6.2.7"
 junit = "5.10.0"
 
