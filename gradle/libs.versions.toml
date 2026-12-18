@@ -6,7 +6,7 @@ gradle = "9.9.4"
 kotlin = "2.4.0"
 detekt = "1.23.8"
 jackson = "2.23.1"
-kotest = "6.2.7"
+kotest = "6.3.0"
 junit = "5.10.0"
 
 [libraries]
