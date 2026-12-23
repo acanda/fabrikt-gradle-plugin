@@ -83,6 +83,8 @@ class GradleTest : StringSpec({
             |      springCloudOpenFeignStarterAnnotation = enabled
             |      springUriBuilderFactory = enabled
             |      groupByTag = enabled
+            |      aggregateClient = enabled
+            |      aggregateClientName = "DogApiClient"
             |      okHttpNonNullResponsePayloads = enabled
             |      responseMediaTypeFunctions = enabled
             |      dynamicBaseUrl = enabled
@@ -138,6 +140,7 @@ class GradleTest : StringSpec({
         outputs shouldContain "$basePath/models/DogDtoRequest.kt"
         outputs shouldContain "$basePath/models/DogDtoResponse.kt"
         outputs shouldContain "$basePath/client/DogClient.kt"
+        outputs shouldContain "$basePath/DogApiClient.kt"
         outputs shouldContain "$basePath/controllers/DogController.kt"
         outputs shouldContain "$resourcePath/reflection-config.json"
     }
@@ -198,6 +201,8 @@ class GradleTest : StringSpec({
             |      springCloudOpenFeignStarterAnnotation = enabled
             |      springUriBuilderFactory = enabled
             |      groupByTag = enabled
+            |      aggregateClient = enabled
+            |      aggregateClientName = "DogApiClient"
             |      okHttpNonNullResponsePayloads = enabled
             |      responseMediaTypeFunctions = enabled
             |      dynamicBaseUrl = enabled
@@ -259,6 +264,7 @@ class GradleTest : StringSpec({
         outputs shouldContain "$basePath/models/DogDtoRequest.kt"
         outputs shouldContain "$basePath/models/DogDtoResponse.kt"
         outputs shouldContain "$basePath/client/DogClient.kt"
+        outputs shouldContain "$basePath/DogApiClient.kt"
         outputs shouldContain "$basePath/controllers/DogController.kt"
         outputs shouldContain "$resourcePath/reflection-config.json"
     }
@@ -500,6 +506,8 @@ class GradleTest : StringSpec({
             |      springCloudOpenFeignStarterAnnotation = enabled
             |      springUriBuilderFactory = enabled
             |      groupByTag = enabled
+            |      aggregateClient = enabled
+            |      aggregateClientName = "DogApiClient"
             |      okHttpNonNullResponsePayloads = enabled
             |      responseMediaTypeFunctions = enabled
             |      dynamicBaseUrl = enabled
@@ -554,6 +562,7 @@ class GradleTest : StringSpec({
         outputs shouldContain "$basePath/models/DogDtoRequest.kt"
         outputs shouldContain "$basePath/models/DogDtoResponse.kt"
         outputs shouldContain "$basePath/client/DogClient.kt"
+        outputs shouldContain "$basePath/DogApiClient.kt"
         outputs shouldContain "$basePath/controllers/DogController.kt"
         outputs shouldContain "$resourcePath/reflection-config.json"
     }

@@ -31,6 +31,7 @@ internal const val ARG_CONTROLLER_TARGET = "--http-controller-target"
 internal const val ARG_MODEL_OPTS = "--http-model-opts"
 internal const val ARG_MODEL_SUFFIX = "--http-model-suffix"
 internal const val ARG_OPENFEIGN_CLIENT_NAME = "--openfeign-client-name"
+internal const val ARG_AGGREGATE_CLIENT_NAME = "--aggregate-client-name"
 internal const val ARG_MODEL_SERIALIZATION_LIB = "--serialization-library"
 internal const val ARG_MODEL_JACKSON_NULLABILITY_MODE = "--jackson-nullability-mode"
 internal const val ARG_MODEL_INSTANT_LIB = "--instant-library"
@@ -188,6 +189,11 @@ internal data class FabriktArguments(private val config: GenerateTaskConfigurati
                 ClientCodeGenOptionType.SPRING_URI_BUILDER_FACTORY
             )
             args.addIfEnabled(groupByTag, ARG_CLIENT_OPTS, ClientCodeGenOptionType.GROUP_BY_TAG)
+            args.addIfEnabled(aggregateClient, ARG_CLIENT_OPTS, ClientCodeGenOptionType.AGGREGATE_CLIENT)
+            aggregateClientName.orNull?.let {
+                args.add(ARG_AGGREGATE_CLIENT_NAME)
+                args.add(it.toString())
+            }
             args.addIfEnabled(
                 okHttpNonNullResponsePayloads,
                 ARG_CLIENT_OPTS,

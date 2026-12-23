@@ -77,6 +77,8 @@ class FabriktPluginTest : WordSpec({
                         springCloudOpenFeignStarterAnnotation.set(it.enabled)
                         springUriBuilderFactory.set(it.enabled)
                         groupByTag.set(it.enabled)
+                        aggregateClient.set(it.enabled)
+                        aggregateClientName.set("ApiClient")
                         okHttpNonNullResponsePayloads.set(it.enabled)
                         responseMediaTypeFunctions.set(it.enabled)
                         dynamicBaseUrl.set(it.enabled)
@@ -155,6 +157,8 @@ class FabriktPluginTest : WordSpec({
                         springCloudOpenFeignStarterAnnotation shouldContain true
                         springUriBuilderFactory shouldContain true
                         groupByTag shouldContain true
+                        aggregateClient shouldContain true
+                        aggregateClientName shouldContainString "ApiClient"
                         okHttpNonNullResponsePayloads shouldContain true
                         responseMediaTypeFunctions shouldContain true
                         dynamicBaseUrl shouldContain true
@@ -247,6 +251,8 @@ class FabriktPluginTest : WordSpec({
                         springCloudOpenFeignStarterAnnotation shouldContain false
                         springUriBuilderFactory shouldContain false
                         groupByTag shouldContain false
+                        aggregateClient shouldContain false
+                        aggregateClientName shouldContain null
                         okHttpNonNullResponsePayloads shouldContain false
                         responseMediaTypeFunctions shouldContain false
                         dynamicBaseUrl shouldContain false
