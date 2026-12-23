@@ -95,6 +95,8 @@ class GradleTest : StringSpec({
             |      groupByTag = enabled
             |      suspendModifier = enabled
             |      completionStage = enabled
+            |      ktorOperationMetadata = enabled
+            |      ktorWrapRoute = enabled
             |      target = Ktor
             |    }
             |    model {
@@ -139,6 +141,7 @@ class GradleTest : StringSpec({
         outputs shouldContain "$basePath/models/DogDtoResponse.kt"
         outputs shouldContain "$basePath/client/DogClient.kt"
         outputs shouldContain "$basePath/controllers/DogController.kt"
+        outputs shouldContain "$basePath/controllers/OperationMetadata.kt"
         outputs shouldContain "$resourcePath/reflection-config.json"
     }
 
@@ -210,6 +213,8 @@ class GradleTest : StringSpec({
             |      groupByTag = enabled
             |      suspendModifier = enabled
             |      completionStage = enabled
+            |      ktorOperationMetadata = enabled
+            |      ktorWrapRoute = enabled
             |      target = Micronaut
             |    }
             |    model {
@@ -512,6 +517,8 @@ class GradleTest : StringSpec({
             |      groupByTag = enabled
             |      suspendModifier = enabled
             |      completionStage = enabled
+            |      ktorOperationMetadata = enabled
+            |      ktorWrapRoute = enabled
             |      target = Ktor
             |    }
             |    model {
@@ -555,6 +562,7 @@ class GradleTest : StringSpec({
         outputs shouldContain "$basePath/models/DogDtoResponse.kt"
         outputs shouldContain "$basePath/client/DogClient.kt"
         outputs shouldContain "$basePath/controllers/DogController.kt"
+        outputs shouldContain "$basePath/controllers/OperationMetadata.kt"
         outputs shouldContain "$resourcePath/reflection-config.json"
     }
 

@@ -175,6 +175,12 @@ configurations:
       completionStage:
         type: Boolean
         default: false
+      ktorOperationMetadata:
+        type: Boolean
+        default: false
+      ktorWrapRoute:
+        type: Boolean
+        default: false
       target:
         type: ControllerTargetOption
         default: Spring
