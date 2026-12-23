@@ -58,6 +58,8 @@ internal val generateTaskExtGen: Arb<GenerateTaskExtension> = arbitrary {
         client.springCloudOpenFeignStarterAnnotation.set(Arb.boolean().orNull(0.2).bind())
         client.springUriBuilderFactory.set(Arb.boolean().orNull(0.2).bind())
         client.groupByTag.set(Arb.boolean().orNull(0.2).bind())
+        client.aggregateClient.set(Arb.boolean().orNull(0.2).bind())
+        client.aggregateClientName.set(Arb.string().orNull(0.2).bind())
         client.okHttpNonNullResponsePayloads.set(Arb.boolean().orNull(0.2).bind())
         client.responseMediaTypeFunctions.set(Arb.boolean().orNull(0.2).bind())
         client.dynamicBaseUrl.set(Arb.boolean().orNull(0.2).bind())

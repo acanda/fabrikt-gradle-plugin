@@ -122,6 +122,15 @@ class FabriktArgumentsTest : StringSpec({
                         ClientCodeGenOptionType.GROUP_BY_TAG
                     )
                     cliArgs.shouldContainOptionally(
+                        aggregateClient,
+                        ARG_CLIENT_OPTS,
+                        ClientCodeGenOptionType.AGGREGATE_CLIENT
+                    )
+                    cliArgs.shouldContainOptionally(
+                        aggregateClientName,
+                        ARG_AGGREGATE_CLIENT_NAME
+                    )
+                    cliArgs.shouldContainOptionally(
                         okHttpNonNullResponsePayloads,
                         ARG_CLIENT_OPTS,
                         ClientCodeGenOptionType.OKHTTP_NON_NULL_RESPONSE_PAYLOADS
@@ -148,7 +157,12 @@ class FabriktArgumentsTest : StringSpec({
 
                 } else {
                     cliArgs shouldNotContainInOrder listOf(ARG_TARGETS, CodeGenerationType.CLIENT.name)
-                    cliArgs shouldNotContainAnyOf listOf(ARG_CLIENT_OPTS, ARG_CLIENT_TARGET, ARG_OPENFEIGN_CLIENT_NAME)
+                    cliArgs shouldNotContainAnyOf listOf(
+                        ARG_CLIENT_OPTS,
+                        ARG_CLIENT_TARGET,
+                        ARG_OPENFEIGN_CLIENT_NAME,
+                        ARG_AGGREGATE_CLIENT_NAME
+                    )
                 }
             }
             with(config.controller) {
