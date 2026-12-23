@@ -67,6 +67,8 @@ internal val generateTaskExtGen: Arb<GenerateTaskExtension> = arbitrary {
         controller.authentication.set(Arb.boolean().orNull(0.2).bind())
         controller.groupByTag.set(Arb.boolean().orNull(0.2).bind())
         controller.suspendModifier.set(Arb.boolean().orNull(0.2).bind())
+        controller.ktorOperationMetadata.set(Arb.boolean().orNull(0.2).bind())
+        controller.ktorWrapRoute.set(Arb.boolean().orNull(0.2).bind())
         controller.target.set(Arb.of(IControllerTargetOption.options).orNull(0.2).bind())
         model.generate.set(Arb.boolean().orNull(0.2).bind())
         model.sharedCompositionContracts.set(Arb.boolean().orNull(0.2).bind())

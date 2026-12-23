@@ -90,6 +90,8 @@ class FabriktPluginTest : WordSpec({
                         groupByTag.set(it.enabled)
                         suspendModifier.set(it.enabled)
                         completionStage.set(it.enabled)
+                        ktorOperationMetadata.set(it.enabled)
+                        ktorWrapRoute.set(it.enabled)
                     }
                     with(it.model) {
                         generate.set(it.disabled)
@@ -167,6 +169,8 @@ class FabriktPluginTest : WordSpec({
                         groupByTag shouldContain true
                         suspendModifier shouldContain true
                         completionStage shouldContain true
+                        ktorOperationMetadata shouldContain true
+                        ktorWrapRoute shouldContain true
                         target.option shouldBe ControllerTargetOption.Micronaut
                     }
                     with(model) {
@@ -260,6 +264,8 @@ class FabriktPluginTest : WordSpec({
                         groupByTag shouldContain false
                         suspendModifier shouldContain false
                         completionStage shouldContain false
+                        ktorOperationMetadata shouldContain false
+                        ktorWrapRoute shouldContain false
                     }
                     with(model) {
                         generate shouldContain true

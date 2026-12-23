@@ -174,6 +174,16 @@ class FabriktArgumentsTest : StringSpec({
                         ARG_CONTROLLER_OPTS,
                         ControllerCodeGenOptionType.COMPLETION_STAGE
                     )
+                    cliArgs.shouldContainOptionally(
+                        ktorOperationMetadata,
+                        ARG_CONTROLLER_OPTS,
+                        ControllerCodeGenOptionType.KTOR_OPERATION_METADATA_ON
+                    )
+                    cliArgs.shouldContainOptionally(
+                        ktorWrapRoute,
+                        ARG_CONTROLLER_OPTS,
+                        ControllerCodeGenOptionType.KTOR_WRAP_ROUTE_ON
+                    )
                     cliArgs.shouldContainOptionally(target.option, ARG_CONTROLLER_TARGET)
                 } else {
                     cliArgs shouldNotContainInOrder listOf(ARG_TARGETS, CodeGenerationType.CONTROLLERS.name)
