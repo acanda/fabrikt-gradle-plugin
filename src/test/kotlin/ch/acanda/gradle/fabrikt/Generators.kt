@@ -47,6 +47,7 @@ internal val generateTaskExtGen: Arb<GenerateTaskExtension> = arbitrary {
         typeOverrides.uri.set(Arb.of(IUriOverrideOption.options).orNull(0.2).bind())
         typeOverrides.uuid.set(Arb.of(IUuidOverrideOption.options).orNull(0.2).bind())
         typeOverrides.date.set(Arb.of(IDateOverrideOption.options).orNull(0.2).bind())
+        typeOverrides.time.set(Arb.of(ITimeOverrideOption.options).orNull(0.2).bind())
         typeOverrides.untyped.set(Arb.of(IUntypedOverrideOption.options).orNull(0.2).bind())
         typeOverrides.custom.set(Arb.list(customTypeOverrideGen, 0..3).orNull(0.2).bind())
         validationLibrary.set(Arb.of(IValidationLibraryOption.options).orNull(0.2).bind())

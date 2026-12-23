@@ -62,8 +62,9 @@ class GradleTest : StringSpec({
             |      byte = String
             |      binary = String
             |      uri = String
-            |      uuid = String
+            |      uuid = KotlinUuid
             |      date = String
+            |      time = OffsetTime
             |      untyped = JsonElement
             |      custom = listOf(
             |        customTypeMapping {
@@ -176,8 +177,9 @@ class GradleTest : StringSpec({
             |      byte = String
             |      binary = String
             |      uri = String
-            |      uuid = String
+            |      uuid = KotlinUuid
             |      date = String
+            |      time = LocalTime
             |      untyped = Any
             |      custom = listOf(
             |        customTypeMapping {
@@ -477,8 +479,9 @@ class GradleTest : StringSpec({
             |      owner.'byte' = owner.String
             |      binary = owner.InputStream
             |      uri = owner.String
-            |      uuid = owner.String
+            |      uuid = KotlinUuid
             |      date = owner.String
+            |      time = owner.OffsetTime
             |      untyped = Any
             |      custom = [
             |        customTypeMapping {
