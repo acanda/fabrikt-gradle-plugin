@@ -188,6 +188,11 @@ class FabriktArgumentsTest : StringSpec({
                         ARG_CONTROLLER_OPTS,
                         ControllerCodeGenOptionType.COMPLETION_STAGE
                     )
+                    cliArgs.shouldContainOptionally(
+                        webFluxFileParts.option,
+                        ARG_CONTROLLER_OPTS,
+                        ControllerCodeGenOptionType.WEBFLUX_FILE_PARTS
+                    )
                     cliArgs.shouldContainOptionally(target.option, ARG_CONTROLLER_TARGET)
                 } else {
                     cliArgs shouldNotContainInOrder listOf(ARG_TARGETS, CodeGenerationType.CONTROLLERS.name)
@@ -299,6 +304,7 @@ class FabriktArgumentsTest : StringSpec({
 
     companion object {
 
+        @Suppress("detekt:UnusedPrivateMember")
         @JvmName(name = "shouldContainBooleanProviderOptionOptionally")
         private fun Array<String>.shouldContainOptionally(
             valueProvider: Provider<Boolean>,
@@ -344,6 +350,17 @@ class FabriktArgumentsTest : StringSpec({
         private fun Array<String>.shouldContainOptionally(value: CharSequence?, argName: String) {
             if (value != null) {
                 val containArgument = containsArgument(argName, value.toString())
+                this should containArgument
+            }
+        }
+
+        @Suppress("UnusedPrivateMember")
+        @JvmName(name = "shouldContainFabriktOptionOptionally")
+        private fun Array<String>.shouldContainOptionally(option: FabriktOption?, argName: String, argOption: Enum<*>) {
+            val containArgument = containsArgument(argName, argOption.name)
+            if (option?.fabriktOption == null) {
+                this shouldNot containArgument
+            } else {
                 this should containArgument
             }
         }

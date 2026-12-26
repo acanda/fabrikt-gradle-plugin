@@ -225,6 +225,10 @@ internal data class FabriktArguments(private val config: GenerateTaskConfigurati
             args.addIfEnabled(groupByTag, ARG_CONTROLLER_OPTS, ControllerCodeGenOptionType.GROUP_BY_TAG)
             args.addIfEnabled(suspendModifier, ARG_CONTROLLER_OPTS, ControllerCodeGenOptionType.SUSPEND_MODIFIER)
             args.addIfEnabled(completionStage, ARG_CONTROLLER_OPTS, ControllerCodeGenOptionType.COMPLETION_STAGE)
+            webFluxFileParts.withOptionName { option ->
+                args.add(ARG_CONTROLLER_OPTS)
+                args.add(option)
+            }
             target.withOptionName { controllerTarget ->
                 args.add(ARG_CONTROLLER_TARGET)
                 args.add(controllerTarget)

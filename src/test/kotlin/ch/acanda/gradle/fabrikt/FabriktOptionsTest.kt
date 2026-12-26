@@ -17,6 +17,7 @@ import com.fasterxml.jackson.module.kotlin.registerKotlinModule
 import io.kotest.assertions.withClue
 import io.kotest.core.spec.style.StringSpec
 import io.kotest.matchers.collections.shouldContainExactlyInAnyOrder
+import io.kotest.matchers.comparables.shouldBeLessThanOrEqualTo
 import io.kotest.matchers.shouldBe
 import java.io.File
 import kotlin.reflect.KClass
@@ -56,11 +57,7 @@ class FabriktOptionsTest : StringSpec({
     }
 
     "TypeOverrides" {
-        val schema: ObjectNode =
-            ObjectMapper(YAMLFactory()).registerKotlinModule()
-                .readTree(File("src/main/schema/configuration.yaml")) as ObjectNode
-
-        val options = schema.withObject("options")
+        val options = loadOptions()
             .filter { it.get("source").textValue() == "com.cjbooms.fabrikt.cli.CodeGenTypeOverride" }
             .flatMap { option ->
                 option.withObject("mapping")
@@ -72,6 +69,16 @@ class FabriktOptionsTest : StringSpec({
             .toSet()
 
         options shouldContainExactlyInAnyOrder CodeGenTypeOverride.entries.map { it.name }.toSet()
+    }
+
+    "At most one option should map to null" {
+        loadOptions().propertyStream().forEachOrdered { (name, option) ->
+            val mapping = option.withObject("mapping")
+            val nullCount = mapping.valueStream().filter { it.nodeType == JsonNodeType.NULL }.count()
+            withClue({ "$name has more than one value mapping to null." }) {
+                nullCount shouldBeLessThanOrEqualTo 1
+            }
+        }
     }
 
 }) {
@@ -87,6 +94,14 @@ class FabriktOptionsTest : StringSpec({
                 val expected = that.java.enumConstants.toSet().minus(ignored).size
                 actual shouldBe expected
             }
+        }
+
+        private fun loadOptions(): ObjectNode {
+            val schema: ObjectNode =
+                ObjectMapper(YAMLFactory()).registerKotlinModule()
+                    .readTree(File("src/main/schema/configuration.yaml")) as ObjectNode
+
+            return schema.withObject("options")
         }
     }
 

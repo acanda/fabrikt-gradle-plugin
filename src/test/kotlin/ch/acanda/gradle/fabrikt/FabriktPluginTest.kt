@@ -92,6 +92,7 @@ class FabriktPluginTest : WordSpec({
                         groupByTag.set(it.enabled)
                         suspendModifier.set(it.enabled)
                         completionStage.set(it.enabled)
+                        webFluxFileParts.set(FilePart)
                     }
                     with(it.model) {
                         generate.set(it.disabled)
@@ -171,6 +172,7 @@ class FabriktPluginTest : WordSpec({
                         groupByTag shouldContain true
                         suspendModifier shouldContain true
                         completionStage shouldContain true
+                        webFluxFileParts.option shouldBe WebFluxFilePartsOption.FilePart
                         target.option shouldBe ControllerTargetOption.Micronaut
                     }
                     with(model) {
@@ -266,6 +268,7 @@ class FabriktPluginTest : WordSpec({
                         groupByTag shouldContain false
                         suspendModifier shouldContain false
                         completionStage shouldContain false
+                        webFluxFileParts.option shouldBe WebFluxFilePartsOption.MultipartFile
                     }
                     with(model) {
                         generate shouldContain true

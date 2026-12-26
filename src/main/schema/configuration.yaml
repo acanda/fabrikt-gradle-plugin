@@ -181,6 +181,9 @@ configurations:
       completionStage:
         type: Boolean
         default: false
+      webFluxFileParts:
+        type: WebFluxFilePartsOption
+        default: MultipartFile
       target:
         type: ControllerTargetOption
         default: Spring
@@ -347,6 +350,12 @@ options:
       Spring: SPRING
       Micronaut: MICRONAUT
       Ktor: KTOR
+
+  WebFluxFilePartsOption:
+    source: com.cjbooms.fabrikt.cli.ControllerCodeGenOptionType
+    mapping:
+      FilePart: WEBFLUX_FILE_PARTS
+      MultipartFile: null
 
   SerializationLibraryOption:
     source: com.cjbooms.fabrikt.cli.SerializationLibrary

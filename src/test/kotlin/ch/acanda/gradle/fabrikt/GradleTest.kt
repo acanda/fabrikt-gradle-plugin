@@ -97,6 +97,7 @@ class GradleTest : StringSpec({
             |      groupByTag = enabled
             |      suspendModifier = enabled
             |      completionStage = enabled
+            |      webFluxFileParts = FilePart
             |      target = Ktor
             |    }
             |    model {
@@ -215,6 +216,7 @@ class GradleTest : StringSpec({
             |      groupByTag = enabled
             |      suspendModifier = enabled
             |      completionStage = enabled
+            |      webFluxFileParts = FilePart
             |      target = Micronaut
             |    }
             |    model {
@@ -520,6 +522,7 @@ class GradleTest : StringSpec({
             |      groupByTag = enabled
             |      suspendModifier = enabled
             |      completionStage = enabled
+            |      webFluxFileParts = FilePart
             |      target = Ktor
             |    }
             |    model {
