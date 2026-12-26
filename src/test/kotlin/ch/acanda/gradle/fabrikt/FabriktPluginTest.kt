@@ -64,8 +64,9 @@ class FabriktPluginTest : WordSpec({
                         byte.set(String)
                         binary.set(InputStream)
                         uri.set(String)
-                        uuid.set(String)
+                        uuid.set(KotlinUuid)
                         date.set(String)
+                        time.set(OffsetTime)
                         untyped.set(JsonElement)
                     }
                     with(it.client) {
@@ -89,6 +90,8 @@ class FabriktPluginTest : WordSpec({
                         groupByTag.set(it.enabled)
                         suspendModifier.set(it.enabled)
                         completionStage.set(it.enabled)
+                        ktorOperationMetadata.set(it.enabled)
+                        ktorWrapRoute.set(it.enabled)
                     }
                     with(it.model) {
                         generate.set(it.disabled)
@@ -141,8 +144,9 @@ class FabriktPluginTest : WordSpec({
                         byte.option shouldBe ByteOverrideOption.String
                         binary.option shouldBe BinaryOverrideOption.InputStream
                         uri.option shouldBe UriOverrideOption.String
-                        uuid.option shouldBe UuidOverrideOption.String
+                        uuid.option shouldBe UuidOverrideOption.KotlinUuid
                         date.option shouldBe DateOverrideOption.String
+                        time.option shouldBe TimeOverrideOption.OffsetTime
                         untyped.option shouldBe UntypedOverrideOption.JsonElement
                     }
                     with(client) {
@@ -165,6 +169,8 @@ class FabriktPluginTest : WordSpec({
                         groupByTag shouldContain true
                         suspendModifier shouldContain true
                         completionStage shouldContain true
+                        ktorOperationMetadata shouldContain true
+                        ktorWrapRoute shouldContain true
                         target.option shouldBe ControllerTargetOption.Micronaut
                     }
                     with(model) {
@@ -234,6 +240,7 @@ class FabriktPluginTest : WordSpec({
                         uri.option shouldBe UriOverrideOption.URI
                         uuid.option shouldBe UuidOverrideOption.UUID
                         date.option shouldBe DateOverrideOption.LocalDate
+                        time.option shouldBe TimeOverrideOption.String
                         untyped.option shouldBe UntypedOverrideOption.Any
                     }
                     with(client) {
@@ -257,6 +264,8 @@ class FabriktPluginTest : WordSpec({
                         groupByTag shouldContain false
                         suspendModifier shouldContain false
                         completionStage shouldContain false
+                        ktorOperationMetadata shouldContain false
+                        ktorWrapRoute shouldContain false
                     }
                     with(model) {
                         generate shouldContain true

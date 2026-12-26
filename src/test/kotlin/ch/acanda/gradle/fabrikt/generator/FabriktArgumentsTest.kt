@@ -82,6 +82,7 @@ class FabriktArgumentsTest : StringSpec({
                 cliArgs.shouldContainOptionally(uri.option, ARG_TYPE_OVERRIDES)
                 cliArgs.shouldContainOptionally(uuid.option, ARG_TYPE_OVERRIDES)
                 cliArgs.shouldContainOptionally(date.option, ARG_TYPE_OVERRIDES)
+                cliArgs.shouldContainOptionally(time.option, ARG_TYPE_OVERRIDES)
                 cliArgs.shouldContainOptionally(untyped.option, ARG_TYPE_OVERRIDES)
                 custom.get().forEach { override ->
                     val value = override.convertCustomTypeMapping()
@@ -172,6 +173,16 @@ class FabriktArgumentsTest : StringSpec({
                         completionStage,
                         ARG_CONTROLLER_OPTS,
                         ControllerCodeGenOptionType.COMPLETION_STAGE
+                    )
+                    cliArgs.shouldContainOptionally(
+                        ktorOperationMetadata,
+                        ARG_CONTROLLER_OPTS,
+                        ControllerCodeGenOptionType.KTOR_OPERATION_METADATA_ON
+                    )
+                    cliArgs.shouldContainOptionally(
+                        ktorWrapRoute,
+                        ARG_CONTROLLER_OPTS,
+                        ControllerCodeGenOptionType.KTOR_WRAP_ROUTE_ON
                     )
                     cliArgs.shouldContainOptionally(target.option, ARG_CONTROLLER_TARGET)
                 } else {

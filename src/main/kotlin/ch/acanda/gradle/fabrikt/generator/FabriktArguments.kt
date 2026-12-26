@@ -147,6 +147,10 @@ internal data class FabriktArguments(private val config: GenerateTaskConfigurati
             args.add(ARG_TYPE_OVERRIDES)
             args.add(override)
         }
+        time.withOptionName { override ->
+            args.add(ARG_TYPE_OVERRIDES)
+            args.add(override)
+        }
         untyped.withOptionName { override ->
             args.add(ARG_TYPE_OVERRIDES)
             args.add(override)
@@ -215,6 +219,16 @@ internal data class FabriktArguments(private val config: GenerateTaskConfigurati
             args.addIfEnabled(groupByTag, ARG_CONTROLLER_OPTS, ControllerCodeGenOptionType.GROUP_BY_TAG)
             args.addIfEnabled(suspendModifier, ARG_CONTROLLER_OPTS, ControllerCodeGenOptionType.SUSPEND_MODIFIER)
             args.addIfEnabled(completionStage, ARG_CONTROLLER_OPTS, ControllerCodeGenOptionType.COMPLETION_STAGE)
+            args.addIfEnabled(
+                ktorOperationMetadata,
+                ARG_CONTROLLER_OPTS,
+                ControllerCodeGenOptionType.KTOR_OPERATION_METADATA_ON
+            )
+            args.addIfEnabled(
+                ktorWrapRoute,
+                ARG_CONTROLLER_OPTS,
+                ControllerCodeGenOptionType.KTOR_WRAP_ROUTE_ON
+            )
             target.withOptionName { controllerTarget ->
                 args.add(ARG_CONTROLLER_TARGET)
                 args.add(controllerTarget)

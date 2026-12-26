@@ -62,8 +62,9 @@ class GradleTest : StringSpec({
             |      byte = String
             |      binary = String
             |      uri = String
-            |      uuid = String
+            |      uuid = KotlinUuid
             |      date = String
+            |      time = OffsetTime
             |      untyped = JsonElement
             |      custom = listOf(
             |        customTypeMapping {
@@ -94,6 +95,8 @@ class GradleTest : StringSpec({
             |      groupByTag = enabled
             |      suspendModifier = enabled
             |      completionStage = enabled
+            |      ktorOperationMetadata = enabled
+            |      ktorWrapRoute = enabled
             |      target = Ktor
             |    }
             |    model {
@@ -138,6 +141,7 @@ class GradleTest : StringSpec({
         outputs shouldContain "$basePath/models/DogDtoResponse.kt"
         outputs shouldContain "$basePath/client/DogClient.kt"
         outputs shouldContain "$basePath/controllers/DogController.kt"
+        outputs shouldContain "$basePath/controllers/OperationMetadata.kt"
         outputs shouldContain "$resourcePath/reflection-config.json"
     }
 
@@ -176,8 +180,9 @@ class GradleTest : StringSpec({
             |      byte = String
             |      binary = String
             |      uri = String
-            |      uuid = String
+            |      uuid = KotlinUuid
             |      date = String
+            |      time = LocalTime
             |      untyped = Any
             |      custom = listOf(
             |        customTypeMapping {
@@ -208,6 +213,8 @@ class GradleTest : StringSpec({
             |      groupByTag = enabled
             |      suspendModifier = enabled
             |      completionStage = enabled
+            |      ktorOperationMetadata = enabled
+            |      ktorWrapRoute = enabled
             |      target = Micronaut
             |    }
             |    model {
@@ -477,8 +484,9 @@ class GradleTest : StringSpec({
             |      owner.'byte' = owner.String
             |      binary = owner.InputStream
             |      uri = owner.String
-            |      uuid = owner.String
+            |      uuid = KotlinUuid
             |      date = owner.String
+            |      time = owner.OffsetTime
             |      untyped = Any
             |      custom = [
             |        customTypeMapping {
@@ -509,6 +517,8 @@ class GradleTest : StringSpec({
             |      groupByTag = enabled
             |      suspendModifier = enabled
             |      completionStage = enabled
+            |      ktorOperationMetadata = enabled
+            |      ktorWrapRoute = enabled
             |      target = Ktor
             |    }
             |    model {
@@ -552,6 +562,7 @@ class GradleTest : StringSpec({
         outputs shouldContain "$basePath/models/DogDtoResponse.kt"
         outputs shouldContain "$basePath/client/DogClient.kt"
         outputs shouldContain "$basePath/controllers/DogController.kt"
+        outputs shouldContain "$basePath/controllers/OperationMetadata.kt"
         outputs shouldContain "$resourcePath/reflection-config.json"
     }
 

@@ -110,6 +110,9 @@ configurations:
       date:
         type: DateOverrideOption
         default: LocalDate
+      time:
+        type: TimeOverrideOption
+        default: String
       untyped:
         type: UntypedOverrideOption
         default: Any
@@ -170,6 +173,12 @@ configurations:
         type: Boolean
         default: false
       completionStage:
+        type: Boolean
+        default: false
+      ktorOperationMetadata:
+        type: Boolean
+        default: false
+      ktorWrapRoute:
         type: Boolean
         default: false
       target:
@@ -294,6 +303,7 @@ options:
     source: com.cjbooms.fabrikt.cli.CodeGenTypeOverride
     mapping:
       UUID: UUID_AS_UUID
+      KotlinUuid: UUID_AS_KOTLIN_UUID
       String: UUID_AS_STRING
 
   DateOverrideOption:
@@ -302,6 +312,13 @@ options:
       LocalDate: DATE_AS_LOCALDATE
       KotlinxLocalDate: DATE_AS_KOTLINXLOCALDATE
       String: DATE_AS_STRING
+
+  TimeOverrideOption:
+    source: com.cjbooms.fabrikt.cli.CodeGenTypeOverride
+    mapping:
+      String: TIME_AS_STRING
+      OffsetTime: TIME_AS_OFFSETTIME
+      LocalTime: TIME_AS_LOCALTIME
 
   UntypedOverrideOption:
     source: com.cjbooms.fabrikt.cli.CodeGenTypeOverride
