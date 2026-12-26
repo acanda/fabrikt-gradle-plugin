@@ -145,6 +145,7 @@ fabrikt {
             uri = URI
             uuid = UUID
             date = LocalDate
+            time = String
             untyped = Any
             custom = emptyList()
             // Example for a custom type override:
@@ -223,6 +224,7 @@ fabrikt {
 | typeOverrides.uri                            | Specifies the Kotlin type for the OAS type `string` with format `uri`.<br/>Values: `URI`, `String`.                                                                                                                                                                                                                                | `URI`                             |
 | typeOverrides.uuid                           | Specifies the Kotlin type for the OAS type `string` with format `uuid`.<br/>Values: `UUID`, `String`.                                                                                                                                                                                                                              | `UUID`                            |
 | typeOverrides.date                           | Specifies the Kotlin type for the OAS type `string` with format `date`.<br/>Values: `LocalDate`, `KotlinxLocalDate`, `String`.                                                                                                                                                                                                     | `LocalDate`                       |
+| typeOverrides.time                           | Specifies the Kotlin type for the OAS type `string` with format `time`.<br/>Values: `String`, `OffsetTime`, `LocalTime`.                                                                                                                                                                                                           | `String`                          |
 | typeOverrides.untyped                        | Specifies the Kotlin type for untyped schemas.<br/>Values: `Any`, `JsonElement` (requires `model.serializationLibrary` to be `Kotlinx`).                                                                                                                                                                                           | `Any`                             |
 | typeOverrides.custom                         | Specifies custom type mappings. You can specify multiple type mappings with `listOf( customTypeMapping { ... }, customTypeMapping { ... } )`. The mappings in the individual configurations extend rather than replace the mappings in `defaults`.                                                                                 | `emptyList()`                     |
 | typeOverrides.custom.openApiType             | The OpenAPI type, e.g. `string`.                                                                                                                                                                                                                                                                                                   | `null`                            |

@@ -64,6 +64,7 @@ class GradleTest : StringSpec({
             |      uri = String
             |      uuid = String
             |      date = String
+            |      time = OffsetTime
             |      untyped = JsonElement
             |      custom = listOf(
             |        customTypeMapping {
@@ -178,6 +179,7 @@ class GradleTest : StringSpec({
             |      uri = String
             |      uuid = String
             |      date = String
+            |      time = LocalTime
             |      untyped = Any
             |      custom = listOf(
             |        customTypeMapping {
@@ -479,6 +481,7 @@ class GradleTest : StringSpec({
             |      uri = owner.String
             |      uuid = owner.String
             |      date = owner.String
+            |      time = owner.OffsetTime
             |      untyped = Any
             |      custom = [
             |        customTypeMapping {

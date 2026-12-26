@@ -66,6 +66,7 @@ class FabriktPluginTest : WordSpec({
                         uri.set(String)
                         uuid.set(String)
                         date.set(String)
+                        time.set(OffsetTime)
                         untyped.set(JsonElement)
                     }
                     with(it.client) {
@@ -143,6 +144,7 @@ class FabriktPluginTest : WordSpec({
                         uri.option shouldBe UriOverrideOption.String
                         uuid.option shouldBe UuidOverrideOption.String
                         date.option shouldBe DateOverrideOption.String
+                        time.option shouldBe TimeOverrideOption.OffsetTime
                         untyped.option shouldBe UntypedOverrideOption.JsonElement
                     }
                     with(client) {
@@ -234,6 +236,7 @@ class FabriktPluginTest : WordSpec({
                         uri.option shouldBe UriOverrideOption.URI
                         uuid.option shouldBe UuidOverrideOption.UUID
                         date.option shouldBe DateOverrideOption.LocalDate
+                        time.option shouldBe TimeOverrideOption.String
                         untyped.option shouldBe UntypedOverrideOption.Any
                     }
                     with(client) {

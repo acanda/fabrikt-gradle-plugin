@@ -110,6 +110,9 @@ configurations:
       date:
         type: DateOverrideOption
         default: LocalDate
+      time:
+        type: TimeOverrideOption
+        default: String
       untyped:
         type: UntypedOverrideOption
         default: Any
@@ -302,6 +305,13 @@ options:
       LocalDate: DATE_AS_LOCALDATE
       KotlinxLocalDate: DATE_AS_KOTLINXLOCALDATE
       String: DATE_AS_STRING
+
+  TimeOverrideOption:
+    source: com.cjbooms.fabrikt.cli.CodeGenTypeOverride
+    mapping:
+      String: TIME_AS_STRING
+      OffsetTime: TIME_AS_OFFSETTIME
+      LocalTime: TIME_AS_LOCALTIME
 
   UntypedOverrideOption:
     source: com.cjbooms.fabrikt.cli.CodeGenTypeOverride

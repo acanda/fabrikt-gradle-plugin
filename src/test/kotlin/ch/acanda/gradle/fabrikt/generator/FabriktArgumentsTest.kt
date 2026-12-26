@@ -82,6 +82,7 @@ class FabriktArgumentsTest : StringSpec({
                 cliArgs.shouldContainOptionally(uri.option, ARG_TYPE_OVERRIDES)
                 cliArgs.shouldContainOptionally(uuid.option, ARG_TYPE_OVERRIDES)
                 cliArgs.shouldContainOptionally(date.option, ARG_TYPE_OVERRIDES)
+                cliArgs.shouldContainOptionally(time.option, ARG_TYPE_OVERRIDES)
                 cliArgs.shouldContainOptionally(untyped.option, ARG_TYPE_OVERRIDES)
                 custom.get().forEach { override ->
                     val value = override.convertCustomTypeMapping()

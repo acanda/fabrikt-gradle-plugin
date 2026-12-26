@@ -147,6 +147,10 @@ internal data class FabriktArguments(private val config: GenerateTaskConfigurati
             args.add(ARG_TYPE_OVERRIDES)
             args.add(override)
         }
+        time.withOptionName { override ->
+            args.add(ARG_TYPE_OVERRIDES)
+            args.add(override)
+        }
         untyped.withOptionName { override ->
             args.add(ARG_TYPE_OVERRIDES)
             args.add(override)
