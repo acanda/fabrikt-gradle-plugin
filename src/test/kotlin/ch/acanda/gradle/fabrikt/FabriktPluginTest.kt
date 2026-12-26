@@ -64,7 +64,7 @@ class FabriktPluginTest : WordSpec({
                         byte.set(String)
                         binary.set(InputStream)
                         uri.set(String)
-                        uuid.set(String)
+                        uuid.set(KotlinUUID)
                         date.set(String)
                         time.set(OffsetTime)
                         untyped.set(JsonElement)
@@ -142,7 +142,7 @@ class FabriktPluginTest : WordSpec({
                         byte.option shouldBe ByteOverrideOption.String
                         binary.option shouldBe BinaryOverrideOption.InputStream
                         uri.option shouldBe UriOverrideOption.String
-                        uuid.option shouldBe UuidOverrideOption.String
+                        uuid.option shouldBe UuidOverrideOption.KotlinUUID
                         date.option shouldBe DateOverrideOption.String
                         time.option shouldBe TimeOverrideOption.OffsetTime
                         untyped.option shouldBe UntypedOverrideOption.JsonElement

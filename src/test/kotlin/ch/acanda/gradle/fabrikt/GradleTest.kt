@@ -62,7 +62,7 @@ class GradleTest : StringSpec({
             |      byte = String
             |      binary = String
             |      uri = String
-            |      uuid = String
+            |      uuid = KotlinUUID
             |      date = String
             |      time = OffsetTime
             |      untyped = JsonElement
@@ -177,7 +177,7 @@ class GradleTest : StringSpec({
             |      byte = String
             |      binary = String
             |      uri = String
-            |      uuid = String
+            |      uuid = KotlinUUID
             |      date = String
             |      time = LocalTime
             |      untyped = Any
@@ -479,7 +479,7 @@ class GradleTest : StringSpec({
             |      owner.'byte' = owner.String
             |      binary = owner.InputStream
             |      uri = owner.String
-            |      uuid = owner.String
+            |      uuid = KotlinUUID
             |      date = owner.String
             |      time = owner.OffsetTime
             |      untyped = Any

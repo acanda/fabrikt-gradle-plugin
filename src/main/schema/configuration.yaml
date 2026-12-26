@@ -297,6 +297,7 @@ options:
     source: com.cjbooms.fabrikt.cli.CodeGenTypeOverride
     mapping:
       UUID: UUID_AS_UUID
+      KotlinUUID: UUID_AS_KOTLIN_UUID
       String: UUID_AS_STRING
 
   DateOverrideOption:
